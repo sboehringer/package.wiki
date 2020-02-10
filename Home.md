@@ -1,4 +1,4 @@
-# Markdown version of the package vignette
+# Important note for this page
 
 **This is a manual copy of the project vignette. Please change the vignette in the package source directly. This content might be outdated compared to the package (updated to 0.8-0)**
 
