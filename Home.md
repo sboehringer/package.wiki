@@ -1,6 +1,6 @@
 # Important note for this page
 
-**This is a manual copy of the project vignette. Please change the vignette in the package source directly. This content might be outdated compared to the package (updated to 0.8-0)**
+**This is a manual copy of the project vignette. Please change the vignette in the package source directly. This content might be outdated compared to the package (updated to 0.9-0-rc1)**
 
 # Purpose of the package
 
@@ -43,10 +43,84 @@ myLittlePony = function() {
 
 # Git use
 
+The package definition can be amended with a `git` section like so:
+
+
+```r
+packageDefinition = list(
+	name = 'pkg-minimal',
+	description = list(
+			title = 'Minimal R-package created with `package`',
+			author = 'Stefan Böhringer <r-packages@s-boehringer.org>',
+			description = 'This appears in the package-documentaion, the markdown of the git-repository and in the package details.',
+			depends = c(),
+			suggests = c(),
+			license = 'LGPL',
+			news = "0.1-0   Initial release"
+	),
+	git = list(
+		readme = '## Installation\n```{r}\nlibrary(devtools);\ninstall_github("githubuser/pkg-minimal")\n```\n',
+		push = F,
+		pushOnNewVersion = T,
+		remote = 'https://github.com/githubuser/pkg-minimal.git'
+	)
+);
+```
+
+`readme` is a character string containing the content of the README file in markdown format. It will be literally written to the file `README.md` in the main folder of the package and is display on the homepage of the respository by sites such as github.
+`push` is a boolean to indicate whether `createPackage` should automatically push the local source tree.
+`remote` is the URL of the remote git server to be pushed to.
+
 # Creating Releases
+
+Releases can be created through the news section of the package definition. If you use git and add a line for a new release, a git-tag with this version number is added to the repository. On github, this leads to the creation of a new release (i.e. tarball/zip for download). This is the example:
+
+
+```r
+packageDefinition = list(
+	name = 'pkg-minimal',
+	description = list(
+			title = 'Minimal R-package created with `package`',
+			author = 'Stefan Böhringer <r-packages@s-boehringer.org>',
+			description = 'This appears in the package-documentaion, the markdown of the git-repository and in the package details.',
+			depends = c(),
+			suggests = c(),
+			license = 'LGPL',
+			news = "0.2-0  Release 0.2-0 was created by adding this line.\n0.1-0   Initial release"
+	)
+);
+```
 
 # Supporting files
 
+Supporing files are installed in the `inst` subfolder of the package. A character vector with path names can be supplied. All elements are copied recursively to the `inst` subfolder, taking the last path component as file/directory name in `inst`. For example:
+
+
+```r
+packageDefinition = list(
+	name = 'pkg-minimal',
+	instFiles = list(Rscripts = 'Dev/pkg-minimal.R')
+	#...
+);
+```
+
+In the example above, the file `pkg-minimal.R` will be copied to the `inst` folder. These files can be accessed using the `system.file` function as documented in the general R-package creation documentation.
+
+
 # Vignettes
 
-Vignettes can be written in R-markdown.
+Vignettes can be written in R-markdown. A vignette entry in the list indicates all files to be included.
+
+
+```r
+packageDefinition = list(
+	name = 'pkg-minimal',
+	description = list(
+			title = 'Minimal R-package created with `package`',
+			vignettes = "vignettes/vignette-package.Rmd"
+			# ...
+	)
+);
+```
+
+Compiled files are copied to the `doc` subfolder of the package. The creation of markdown files (`.md`) is enforced. They can used to create wiki-pages on popular code hosting sites.
